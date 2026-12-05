@@ -4,13 +4,13 @@
 const ACCESS_CODES = ["WELCOME BACK TO THE MOON GATE"];
 
 const STORY = [
- ["發現守門人","登月小組在登上月球後，便與自稱「守門人」的外星生命相遇。對方表示，為了衡量人類是否具備踏入月球、進而航向星際的資格，特地設下了一道謎題，並立下嚴酷的期限——若你們在月球停留七日後仍無法給出解答，人類將永遠被封鎖於地球之中。"],
- ["意見分歧","對當時集結了頂尖科學家的團隊而言，解開謎題本身並非難事；真正的困境，在於內部各方立場的分歧。在眾聲喧嘩與利益拉鋸下，團隊始終無法凝聚出唯一的答案。"],
- ["沒有人敢答","眼看七日之限步步逼近，沒有人願意承擔「一旦答錯，便成為斷送全人類星際未來的千古罪人」的沉重代價。最終，他們做出了驚人的決定：放棄在當下作答。"],
- ["規則的縫隙","既然守門人的規則並未限定必須由登月者親自回答，他們便選擇撤離並將這道難題留給後代——讓未來的命運，由未來的人自己抉擇。"],
- ["封鎖","回到地球後，高層顧慮一旦公開真相，恐將引發社會動盪，甚至招致有心人士私自前往月球、觸發不可挽回的後果。於是，太空署選擇將一切深埋於機密之中，並親自監控所有與登月相關的動向與航行。"],
- ["等待","直到五十年後的今天，這群知情者終於等到了他們心中的希望——一群兼具智慧與熱忱，更重要的是擁有緊密團隊精神的少年。他們暗中集結了當年的見證與線索，對這群高中生展開層層考驗；而少年們不負眾望，逐一跨越了難關。"],
- ["現在","此刻，真相已然大白，通往月球與星辰的大門，正緩緩向他們敞開。"]
+ ["登月小組在登上月球後，便與自稱「守門人」的外星生命相遇。對方表示，為了衡量人類是否具備踏入月球、進而航向星際的資格，特地設下了一道謎題，並立下嚴酷的期限——若你們在月球停留七日後仍無法給出解答，人類將永遠被封鎖於地球之中。"],
+ ["對當時集結了頂尖科學家的團隊而言，解開謎題本身並非難事；真正的困境，在於內部各方立場的分歧。在眾聲喧嘩與利益拉鋸下，團隊始終無法凝聚出唯一的答案。",
+  "眼看七日之限步步逼近，沒有人願意承擔「一旦答錯，便成為斷送全人類星際未來的千古罪人」的沉重代價。最終，他們做出了驚人的決定：放棄在當下作答。",
+  "既然守門人的規則並未限定必須由登月者親自回答，他們便選擇撤離並將這道難題留給後代——讓未來的命運，由未來的人自己抉擇。"],
+ ["回到地球後，高層顧慮一旦公開真相，恐將引發社會動盪，甚至招致有心人士私自前往月球、觸發不可挽回的後果。於是，太空署選擇將一切深埋於機密之中，並親自監控所有與登月相關的動向與航行。"],
+ ["直到五十年後的今天，這群知情者終於等到了他們心中的希望——一群兼具智慧與熱忱，更重要的是擁有緊密團隊精神的少年。他們暗中集結了當年的見證與線索，對這群高中生展開層層考驗；而少年們不負眾望，逐一跨越了難關。",
+  "此刻，真相已然大白，通往月球與星辰的大門，正緩緩向他們敞開。"]
 ];
 // ==================
 
@@ -37,7 +37,7 @@ function scramble(el, text){
     step++;
     const keep = Math.floor(text.length * step / total);
     el.textContent = text.slice(0, keep) + Array.from(text.slice(keep), ch =>
-      /[，。、；：「」—？！]/.test(ch) ? ch : GLYPHS[Math.floor(Math.random()*GLYPHS.length)]).join("");
+      /[，。、；：「」—？！\s]/.test(ch) ? ch : GLYPHS[Math.floor(Math.random()*GLYPHS.length)]).join("");
     if(step >= total){ clearInterval(timer); el.textContent = text; }
   }, 45);
 }
@@ -48,26 +48,46 @@ function unlock(){
   window.scrollTo(0,0);
   renderStory();
 }
-const sdone = new Set();
-function renderStory(){
-  const box = $("sfiles"); box.innerHTML = "";
-  STORY.forEach((s, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "file" + (sdone.has(i) ? " done" : "");
-    const ic = document.createElement("i"); ic.className = "ico";
-    b.append(ic, document.createTextNode(String(i+1)));
-    b.addEventListener("click", () => openStory(i));
-    box.appendChild(b);
-  });
+let pageNo = 0, turning = false;
+const REDUCE = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function showPage(n, dir){
+  const pg = $("diary"), tx = $("dtext");
+  const text = STORY[n].join("\n\n");
+  const set = () => {
+    pageNo = n;
+    tx.textContent = text.replace(/[^\s，。、；：「」—？！]/g, "░");
+    $("pg").textContent = (n + 1) + " / " + STORY.length;
+    $("prev").disabled = n === 0; $("next").disabled = n === STORY.length - 1;
+    scramble(tx, text);
+  };
+  if(!dir || REDUCE){ set(); return; }
+  turning = true;
+  const o = dir > 0 ? "out-next" : "out-prev", inn = dir > 0 ? "in-next" : "in-prev";
+  pg.classList.add(o);
+  setTimeout(() => {
+    pg.classList.remove(o); set(); pg.classList.add(inn);
+    setTimeout(() => { pg.classList.remove(inn); turning = false; }, 300);
+  }, 280);
 }
-function openStory(i){
-  sdone.add(i);
-  $("wt").textContent = String(i+1);
-  $("keyrow").classList.add("hidden");
-  $("winbox").classList.remove("hidden");
-  scramble($("wb"), STORY[i][1]);
-  renderStory();
+function turn(d){
+  const n = pageNo + d;
+  if(turning || n < 0 || n >= STORY.length) return;
+  showPage(n, d);
 }
+function renderStory(){ showPage(0, 0); }
+$("prev").addEventListener("click", () => turn(-1));
+$("next").addEventListener("click", () => turn(1));
+addEventListener("keydown", e => {
+  if($("site").classList.contains("hidden")) return;
+  if(e.key === "ArrowRight") turn(1); else if(e.key === "ArrowLeft") turn(-1);
+});
+let tx0 = null;
+$("diary").addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, {passive:true});
+$("diary").addEventListener("touchend", e => {
+  if(tx0 === null) return;
+  const dx = e.changedTouches[0].clientX - tx0; tx0 = null;
+  if(Math.abs(dx) > 50) turn(dx < 0 ? 1 : -1);
+});
 
 // ===== 電腦模擬系統（D-N1）=====
 const FILES = [

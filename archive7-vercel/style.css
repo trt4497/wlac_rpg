@@ -89,3 +89,25 @@ footer{margin-top:50px;text-align:center;color:var(--dim);font:13px var(--px)}
 .desk .file:hover,.sfiles .file:hover{border-color:var(--line)}
 .desk .file:disabled{opacity:.35;cursor:not-allowed}
 .sfiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px;justify-items:center}
+
+/* diary */
+.book{margin-bottom:34px}
+.pagewrap{filter:drop-shadow(1.5px 0 0 var(--line)) drop-shadow(-1.5px 0 0 var(--line)) drop-shadow(0 1.5px 0 var(--line)) drop-shadow(0 -1.5px 0 var(--line))}
+.diary{position:relative;min-height:320px;padding:26px 26px 32px 54px;background:#15251c;transform-origin:left center;
+  clip-path:polygon(0 1%,3% 0,12% 1.2%,25% 0,40% 1%,55% 0,70% 1.4%,85% 0,93% 1%,96% 0,100% 3%,99.2% 12%,100% 25%,99% 38%,100% 52%,99.3% 66%,100% 80%,99% 92%,100% 100%,92% 99%,85% 100%,70% 98.8%,58% 100%,45% 99%,30% 100%,18% 98.7%,8% 100%,3% 97.5%,0 99%,0.8% 80%,0 60%,1% 40%,0 20%)}
+.diary::before{content:"";position:absolute;left:16px;top:24px;bottom:24px;width:12px;
+  background:radial-gradient(circle,#0b1410 4px,transparent 5px) 0 0/12px 36px repeat-y}
+.dhead{display:flex;justify-content:space-between;margin-bottom:14px;padding-bottom:6px;border-bottom:1px dashed var(--line);font:14px var(--px);color:var(--dim)}
+.dtext{white-space:pre-line;font:16px/32px var(--body);color:var(--text);
+  background-image:repeating-linear-gradient(transparent 0 31px,rgba(157,255,176,.08) 31px 32px)}
+.dnav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.dnav button:disabled{opacity:.3;cursor:not-allowed}
+@keyframes outN{to{transform:perspective(900px) rotateY(-75deg);opacity:0}}
+@keyframes inN{from{transform:perspective(900px) rotateY(40deg);opacity:0}}
+@keyframes outP{to{transform:perspective(900px) rotateY(60deg);opacity:0}}
+@keyframes inP{from{transform:perspective(900px) rotateY(-60deg);opacity:0}}
+.out-next{animation:outN .28s ease-in forwards}
+.in-next{animation:inN .3s ease-out}
+.out-prev{animation:outP .28s ease-in forwards}
+.in-prev{animation:inP .3s ease-out}
+@media (prefers-reduced-motion:reduce){.out-next,.in-next,.out-prev,.in-prev{animation:none}}

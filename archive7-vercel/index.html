@@ -42,9 +42,17 @@
 <main id="site" class="hidden">
   <header class="top">
     <h1>登月檔案：殘存紀錄</h1>
-    <p>來源：官方資料庫備份（部分毀損）。點開檔案閱讀內容。</p>
+    <p>來源：官方資料庫備份（部分毀損）。翻頁閱讀這本殘缺的日記。</p>
   </header>
-  <div class="sfiles" id="sfiles"></div>
+  <div class="book">
+    <div class="pagewrap">
+      <article class="diary" id="diary" aria-live="polite">
+        <div class="dhead"><span>日記</span><span id="pg">1 / 4</span></div>
+        <div class="dtext" id="dtext"></div>
+      </article>
+    </div>
+    <nav class="dnav"><button id="prev" type="button">‹ 上一頁</button><button id="next" type="button">下一頁 ›</button></nav>
+  </div>
 
   <section class="att">
     <h2>附件：月球中繼站訊號</h2>
