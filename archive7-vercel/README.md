@@ -1,19 +1,24 @@
-# ARCHIVE_7 靜態網站
+# 天文社 RPG 駭客網站（靜態網頁）
+
+純 HTML / CSS / JS，無需建置。
+
+## 檔案
+- index.html：頁面結構
+- style.css：樣式
+- script.js：流程邏輯（檔案系統 → 通行字串 → 真相頁面）與背景動畫
+- assets/signal.jpg：解謎用訊號圖
+- vercel.json：Vercel 設定（禁止搜尋引擎收錄）
+
+## 可調整設定（script.js）
+- KEY：檔案系統金鑰（目前 CBTENE）
+- ACCESS_CODES：通行字串（目前 WELCOME BACK TO THE MOON GATE）
+- COOLDOWN：點錯檔案後的冷卻秒數（目前 10）
+- POS：桌面檔案位置（百分比）
+- STORY：真相文字
 
 ## 部署到 Vercel
-1. 將此資料夾內容推送到 GitHub repository。
-2. 在 Vercel 選擇 Import Project 並連結該 repository。
-3. Framework Preset 選擇 Other，Build Command 留空，Output Directory 設為 `.`。
-4. Deploy。
+1. 方法一：安裝 Vercel CLI，在此資料夾執行 `vercel --prod`。
+2. 方法二：將此資料夾推上 GitHub，在 Vercel 匯入專案；Framework Preset 選 Other，不需 Build Command，Output Directory 留空。
+3. 專案名稱設為 wlacrpg，網址即為 https://wlacrpg.vercel.app/（若名稱已被使用則需另取）。
 
-此專案為純 HTML/CSS/JavaScript，無需建置指令。
-
-## 檔案結構
-- `index.html`：解鎖入口、檔案列表與訊號附件
-- `files/1.html` 至 `files/7.html`：七段獨立故事檔案
-- `assets/signal.jpg`：原稿內嵌的訊號圖片
-
-## 通行字串
-主頁目前沿用原稿測試模式：任何非空輸入皆可解鎖。若要設定固定通行字串，請編輯 `index.html` 中 `const codes=[];`，填入字串，例如 `const codes=['moon7'];`。
-
-注意：純前端靜態頁面的通行字串只能作為互動門檻，不能保護真正機密內容；檔案網址仍可直接存取。
+注意：密碼寫在前端程式碼中，有心人可從原始碼看到，適合課堂遊戲使用。
