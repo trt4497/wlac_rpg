@@ -44,20 +44,27 @@
     <h1>登月檔案：殘存紀錄</h1>
     <p>來源：官方資料庫備份（部分毀損）。翻頁閱讀這本殘缺的日記。</p>
   </header>
-  <div class="book">
+  <div class="book" id="book">
     <div class="pagewrap">
       <article class="diary" id="diary" aria-live="polite">
-        <div class="dhead"><span>日記</span><span id="pg">1 / 4</span></div>
+        <div class="dhead"><span id="dt">日記</span><span id="pg">1 / 4</span></div>
         <div class="dtext" id="dtext"></div>
       </article>
     </div>
     <nav class="dnav"><button id="prev" type="button">‹ 上一頁</button><button id="next" type="button">下一頁 ›</button></nav>
   </div>
 
-  <section class="att">
-    <h2>附件：月球中繼站訊號</h2>
-    <p>這是從舊資料庫中找回的接收畫面，無法判讀。點擊圖片可放大。</p>
-    <img id="sig" src="assets/signal.jpg" alt="月球中繼站接收到的未知訊號畫面">
+  <section id="final" class="hidden">
+    <div class="rx">
+      <div class="rxhead step" id="s-head"><span>RX / LUNAR RELAY</span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="step" id="s-hello"><div class="hello" id="t-hello"></div></div>
+      <div class="step" id="s-m1"><div class="lab">UNKNOWN / IN</div><div class="msg" id="t-m1"></div></div>
+      <div class="step" id="s-m2"><div class="lab">UNKNOWN / IN</div><div class="msg" id="t-m2"></div></div>
+      <div class="step" id="s-sig"><div class="lab">SIGNAL</div><div class="glyphs" id="glyphs"></div><div class="hint step" id="hint">點擊字符可旋轉</div></div>
+      <div class="step" id="s-out"><div class="lab">UNKNOWN / IN</div><div class="msg" id="t-out"></div></div>
+      <div class="rxstat"><i class="cur"></i><span id="stt">READING SIGNAL</span></div>
+    </div>
+    <nav class="dnav"><button id="back" type="button">‹ 回到日記</button></nav>
   </section>
   <footer>檔案結束。</footer>
 </main>

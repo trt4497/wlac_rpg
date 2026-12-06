@@ -14,7 +14,9 @@
 - ACCESS_CODES：通行字串（目前 WELCOME BACK TO THE MOON GATE）
 - COOLDOWN：點錯檔案後的冷卻秒數（目前 10）
 - POS：桌面檔案位置（百分比）
-- STORY：日記頁面文字（每個陣列元素是一頁，頁內可有多個段落）
+- STORY：日記頁面（t=標題、p=段落陣列）。最後一頁再按「下一頁」會進入最終謎題
+- GROUPS：最終謎題的字符與可旋轉角度（ok）
+- assets/signal.jpg：原訊號圖，目前頁面已不使用（改為可互動版本）
 
 ## 部署到 Vercel
 1. 方法一：安裝 Vercel CLI，在此資料夾執行 `vercel --prod`。
